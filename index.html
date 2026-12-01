@@ -394,7 +394,7 @@ footer small{display:block;margin-top:40px;color:var(--graphite)}
       <div class="sec-head"><h2>Intellectual property</h2><p>Titles and the problem each addresses. Technical details are withheld.</p></div>
       <div class="patent-note">
         <p class="big-count">80+</p>
-        <p>invention disclosures personally submitted at IBM, many aimed at specific industry problems. These are disclosure submissions; they are not counted here as filed or granted patents. A selection, starting with the industry-facing ones:</p>
+        <p>invention disclosures personally submitted at IBM. These are disclosure submissions, not counted here as filed or granted patents. Selected core technology disclosures:</p>
       </div>
       <div id="ipGroups"></div>
     </div>
@@ -873,30 +873,22 @@ const RESEARCH = [
 
 /* ---------------- IP: titles + problem only ---------------- */
 const IP = [
- {g:"Disclosures by industry", items:[
-  {t:"Contactless monitoring of ICU patients",when:"Healthcare",p:"Tracking heart and breathing rate through sensors in the hospital mattress, with no wires on the patient, while filtering out the noise caused when the patient moves."},
-  {t:"Federated telemetry agents for fleets and plants",when:"Automotive, industrial IoT",p:"Predictive maintenance across vehicle fleets and industrial equipment without sending raw telemetry off the device, which protects privacy and saves bandwidth."},
-  {t:"Self-powered sensing for industrial infrastructure",when:"Energy, oil and gas, manufacturing",p:"Monitoring pipelines, tanks and pumps with sensors that need no batteries or wired power, feeding a digital twin for anomaly detection and maintenance planning."},
-  {t:"Structural fatigue prediction for storage silos",when:"Agriculture, mining, bulk materials",p:"Predicting fatigue damage and remaining life in bulk-storage silos before visible cracking, using the physics of how stored material presses on the walls."},
-  {t:"DynamicTrading: autonomous procurement negotiation",when:"Supply chain, procurement",p:"Letting an agent negotiate supplier terms within policy and adapt how fast it reacts to price changes, from volatile markets such as semiconductors and freight to stable categories."},
-  {t:"Keyframe selection for video retrieval",when:"Media and sports, retail, security",p:"Choosing which video frames to index so large video libraries stay searchable at a fraction of the processing cost. Published as two IP publications."},
-  {t:"Governance that travels with AI artefacts",when:"Banking, healthcare, public sector",p:"Once a document becomes an embedding, the link to its source and access rules is lost. This keeps provenance and policy attached as data moves into stores the owner doesn't control."},
-  {t:"Emotional incongruence detection and regulation",when:"[[Contact centres, customer service]]",p:"Noticing when what a customer says doesn't match how they say it, including dissatisfaction that builds up quietly over a conversation, so the system can respond before it escalates."},
-  {t:"Gait-phase-locked speech for legged robots",when:"Robotics, service and hospitality",p:"Making a walking robot's speech sound natural by timing pauses and breathing to its own footsteps."}
- ]},
- {g:"AI runtime and resource management", items:[
+ {g:"AI runtime and distributed systems", items:[
   {t:"Transitive priority propagation across heterogeneous agent resources",p:"Keeping urgent agent work from being blocked by lower-priority work it depends on, across different models and hardware."},
   {t:"Predictive memory reclamation in local LLM runtimes",p:"Freeing model memory before it runs out, based on what is likely to be needed next."},
-  {t:"Checkpoint-and-restart control for heavy-tailed agent sub-tasks",p:"Stopping agent sub-tasks that run far longer than expected from holding up the whole job."}
+  {t:"Checkpoint-and-restart control for heavy-tailed agent sub-tasks",p:"Stopping agent sub-tasks that run far longer than expected from holding up the whole job."},
+  {t:"Federated telemetry agent framework",p:"LLM agents at the edge that analyse telemetry locally and share only what matters, so fleets of devices learn together without centralising raw data."}
  ]},
- {g:"Agent safety and governance", items:[
+ {g:"Agent reliability, safety and governance", items:[
   {t:"TURF: tool-use reinforcement via environment fingerprinting",p:"Making agents use tools reliably when their runtime environment differs from the one they learned in."},
   {t:"Token-embedded clearance for secure agent access",p:"Limiting an agent's actions to what the requesting user is cleared for and actually intended."},
+  {t:"Governance that travels with AI artefacts",p:"Once a document becomes an embedding, the link to its source and access rules is lost. This keeps provenance and policy attached as data moves into stores the owner doesn't control."},
   {t:"Agent skill lineage governance",p:"[[Tracing where an agent's skills came from and who approved them.]]"},
   {t:"RAG corpus integrity",p:"[[Detecting data that is missing or unaccounted for in a retrieval corpus.]]"},
   {t:"Automated workflow orchestration",p:"[[Turning business processes into agent workflows with less hand-built integration.]]"}
  ]},
- {g:"Multimodal intelligence", items:[
+ {g:"Multimodal retrieval and video intelligence", items:[
+  {t:"Keyframe selection for video retrieval",p:"Choosing which video frames to index so large video libraries stay searchable at a fraction of the processing cost. Published as two IP publications."},
   {t:"Dynamic Video RAG",p:"[[Answering questions over video that changes or streams, not only fixed archives.]]"},
   {t:"Unlocking video intelligence",p:"[[Making large video collections searchable and analysable.]]"},
   {t:"Dynamic multilingual audio narration",p:"[[Generating narration for video in many languages.]]"},
