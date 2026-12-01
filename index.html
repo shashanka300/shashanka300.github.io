@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shashanka B R — AI FDE Architect, IBM</title>
+<meta name="description" content="Shashanka B R, AI FDE Architect at IBM: designs and builds enterprise AI systems with clients through to production. Case studies, research, invention disclosures and technical leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#EEF1F4;      /* cool drafting paper */
+  --grid:#DAE0E7;       /* graph-paper rule */
+  --ink:#16233B;        /* navy ink */
+  --graphite:#4B5567;   /* secondary text */
+  --blue:#1F5FAD;       /* blueprint blue: links, structure */
+  --signal:#F2B705;     /* trace yellow: the one loud colour */
+  --white:#FBFCFD;
+  --verify:#FFE48A;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+mark.v{background:var(--verify);color:inherit;padding:0 .15em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- draft banner ---------- */
+.draft{background:var(--ink);color:var(--white);font-size:14px}
+.draft .wrap{padding-top:10px;padding-bottom:10px}
+.draft mark{background:var(--verify);color:var(--ink);padding:0 .3em}
+
+/* ---------- nav ---------- */
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding:22px 0;font-size:15px}
+.nav .me{font:600 16px var(--cond);color:var(--ink);text-decoration:none;margin-right:auto}
+.nav a:not(.me){color:var(--graphite);text-decoration:none}
+.nav a:not(.me):hover{color:var(--blue)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 24px}
+.hero h1{font:700 clamp(52px,9vw,112px)/.92 var(--cond);letter-spacing:-.02em;margin:0 0 28px}
+.hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.45;max-width:34em;margin:0 0 14px}
+.hero .meta{color:var(--graphite);margin:0;max-width:40em}
+
+/* ---------- sections ---------- */
+section{padding:72px 0 8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.sec-head h2{font:700 clamp(32px,4.4vw,48px)/1 var(--cond);margin:0;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--graphite);max-width:36em}
+button.ghost{font:500 14px var(--sans);color:var(--blue);background:none;border:1px solid var(--blue);border-radius:3px;padding:6px 12px;cursor:pointer}
+button.ghost:hover{background:var(--blue);color:var(--white)}
+
+/* role block: sticky rail + projects */
+.role{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--grid)}
+.rail{position:sticky;top:20px;align-self:start}
+.rail h3{font:700 28px/1.05 var(--cond);margin:0 0 4px}
+.rail .t{font-weight:500;margin:0}
+.rail .d{color:var(--graphite);margin:0 0 12px;font-size:15px}
+.rail .ctx{font-size:15px;color:var(--graphite);margin:0}
+.rail .sw{display:block;width:40px;height:4px;background:var(--signal);margin-bottom:14px}
+
+.proj{background:var(--white);border:1px solid var(--grid);border-left:4px solid var(--ink);border-radius:3px;padding:24px 26px;margin-bottom:18px}
+.proj.compact{border-left-color:var(--grid);padding:18px 22px}
+.proj h4{font:600 23px/1.15 var(--cond);margin:0 0 8px}
+.proj.compact h4{font-size:19px}
+.proj .sum{margin:0 0 14px;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 22px;margin:0 0 14px;padding:12px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.facts div{min-width:0}
+.facts dt{font-size:13px;color:var(--graphite)}
+.facts dd{margin:0;font-weight:500;font-size:15px;line-height:1.4}
+.outcomes{margin:0 0 6px;padding-left:1.1em;max-width:68ch}
+.outcomes li{margin:2px 0}
+.outcomes li::marker{color:var(--blue)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.stack li{font-size:13px;padding:2px 8px;border:1px solid var(--grid);border-radius:2px;color:var(--graphite);background:var(--paper)}
+
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--blue);list-style:none;display:inline-flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){summary::before{transition:none}}
+.deep{padding-top:6px}
+.deep h5{font:600 17px var(--cond);margin:22px 0 8px}
+.deep p{max-width:68ch;margin:0 0 8px}
+
+/* architecture flow: a real sequence, drawn as a signal path */
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.flow li{position:relative;background:var(--paper);border:1px solid var(--grid);padding:8px 12px;font-size:14px;line-height:1.35;margin:0 22px 10px 0;max-width:230px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-23px;top:50%;width:22px;height:2px;background:var(--signal)}
+
+/* timeline phases: a sequence, numbered */
+.phases{margin:0;padding:0;list-style:none;counter-reset:ph;border-left:2px solid var(--signal);margin-left:6px}
+.phases li{counter-increment:ph;position:relative;padding:0 0 10px 22px;max-width:68ch}
+.phases li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--ink)}
+.phases b{font-weight:600}
+
+/* challenges */
+.chs{display:grid;gap:12px}
+.ch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--grid);border-radius:3px;overflow:hidden}
+.ch > div{padding:12px 14px;font-size:15px;line-height:1.5}
+.ch > div + div{border-left:1px solid var(--grid)}
+.ch .k{display:block;font-size:12.5px;color:var(--graphite);margin-bottom:2px}
+.ch .c{background:#F6F2E4}
+.ch .r{background:#EEF3FA}
+
+/* generic card grids for research / patents / writing */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding-top:28px}
+.card{background:var(--white);border:1px solid var(--grid);border-radius:3px;padding:20px 22px}
+.card h4{font:600 19px/1.2 var(--cond);margin:0 0 4px}
+.card .when{font-size:13.5px;color:var(--graphite);margin:0 0 8px}
+.card p{margin:0 0 8px;font-size:15.5px}
+.card .stack{margin-top:10px}
+
+.patent-note{padding-top:28px;max-width:68ch}
+.patent-note p{margin:0 0 6px}
+.big-count{font:700 64px/1 var(--cond);margin:0}
+
+/* skills as a layered stack (bottom-up order matters) */
+.layers{padding-top:28px;display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:baseline;background:var(--white);border:1px solid var(--grid);border-radius:3px;padding:12px 18px}
+.layer h4{font:600 17px var(--cond);margin:0}
+.layer p{margin:0;font-size:15.5px}
+
+footer{padding:72px 0 64px}
+footer h2{font:700 clamp(32px,4.4vw,48px)/1 var(--cond);margin:0 0 16px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px}
+footer small{display:block;margin-top:40px;color:var(--graphite)}
+
+@media (max-width:860px){
+  .role{grid-template-columns:1fr;gap:18px}
+  .rail{position:static}
+  .ch{grid-template-columns:1fr}
+  .ch > div + div{border-left:0;border-top:1px solid var(--grid)}
+  .layer{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .proj{padding:18px 16px}
+  .flow li{max-width:none;margin-right:0;width:100%}
+  .flow li:not(:last-child)::after{right:auto;left:20px;top:100%;width:2px;height:10px}
+}
+@media print{
+  body{background:#fff}
+  .draft,.nav,button.ghost{display:none}
+  details{display:block}
+  details > *{display:block}
+  .proj{break-inside:avoid}
+}
+
+/* ---------- v2 additions ---------- */
+.hero .role-line{font:600 clamp(22px,2.6vw,30px)/1.2 var(--cond);margin:-12px 0 6px}
+.hero .fde{color:var(--graphite);margin:0 0 26px;font-size:17px}
+.impact{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:40px 0 0;background:var(--white);border:1px solid var(--grid);border-top:4px solid var(--signal);border-radius:3px}
+.impact div{padding:18px 18px 16px}
+.impact div + div{border-left:1px solid var(--grid)}
+.impact dt{font:700 clamp(30px,3.6vw,44px)/1 var(--cond);color:var(--ink)}
+.impact dd{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--graphite)}
+.impact dd b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+@media (max-width:860px){.impact{grid-template-columns:repeat(2,1fr)}.impact div + div{border-left:0}.impact div{border-bottom:1px solid var(--grid)}}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:28px}
+.pillar{background:var(--white);border:1px solid var(--grid);border-top:4px solid var(--ink);border-radius:3px;padding:22px}
+.pillar h3{font:700 24px/1.1 var(--cond);margin:0 0 8px}
+.pillar p{margin:0 0 12px;font-size:15.5px}
+.pillar ul{margin:0;padding-left:1.1em;font-size:15px}
+.pillar li{margin:3px 0}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+
+.status{display:inline-block;font-size:12.5px;font-weight:500;padding:1px 8px;border-radius:10px;border:1px solid currentColor;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.status.prod{color:#1D6B3A}
+.status.asset{color:var(--blue)}
+.status.pilot,.status.design,.status.prog{color:#8A5A00}
+.basis{font-size:14.5px;color:var(--graphite);margin:6px 0 0;max-width:68ch}
+.basis b{font-weight:600;color:var(--ink)}
+
+.thesis{padding-top:28px;max-width:46em}
+.thesis blockquote{margin:0 0 14px;font:600 clamp(22px,2.6vw,30px)/1.25 var(--cond);border-left:4px solid var(--signal);padding-left:18px}
+.thesis p{margin:0 0 10px}
+.subhead{font:600 20px var(--cond);margin:36px 0 0}
+.grid.tight{padding-top:14px}
+.ind-group{padding-top:24px}
+.ind-group h3{font:600 20px var(--cond);margin:0 0 4px}
+.ind-group > p{margin:0 0 12px;color:var(--graphite);font-size:15.5px;max-width:60em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--white);border:1px solid var(--grid);border-radius:3px;padding:6px 12px;font-size:15px}
+.ind-group.weak .chips li{background:transparent;border-style:dashed;color:var(--graphite)}
+.cred{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:28px}
+.cred ul{margin:0;padding-left:1.1em}
+.cred li{margin:4px 0}
+@media (max-width:860px){.cred{grid-template-columns:1fr}}
+
+/* ---------- v3: hero diagram + charts ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:end}
+.hero .role-line{margin:-12px 0 22px}
+.stackfig{margin:0;background:var(--white);border:1px solid var(--grid);border-radius:3px;padding:18px 18px 14px}
+.stackfig figcaption{font-size:13.5px;color:var(--graphite);margin-bottom:12px}
+.stack-layers{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:6px}
+.stack-layers::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:4px;background:var(--signal);border-radius:2px}
+.stack-layers li{border:1px solid var(--grid);background:var(--paper);padding:9px 12px;border-radius:2px;position:relative}
+.stack-layers li::before{content:"";position:absolute;left:-20px;top:50%;width:14px;height:2px;background:var(--signal)}
+.stack-layers b{display:block;font:600 15px var(--cond)}
+.stack-layers span{font-size:13.5px;color:var(--graphite)}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:28px}
+.chart{margin:0;background:var(--white);border:1px solid var(--grid);border-radius:3px;padding:20px 22px}
+.chart.wide{grid-column:1/-1}
+.chart figcaption{margin-bottom:14px}
+.chart figcaption b{display:block;font:600 19px var(--cond)}
+.chart figcaption span{font-size:14px;color:var(--graphite)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .ax{fill:var(--graphite);font:400 12px var(--sans)}
+.chart .lb{fill:var(--ink);font:400 13px var(--sans)}
+.chart .lb2{fill:var(--graphite);font:400 12px var(--sans)}
+.chart .val{fill:var(--ink);font:600 13px var(--sans)}
+.chart .bar{fill:var(--ink)}
+.chart .bar.before{fill:#A9B4C4}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover + .bar,.chart g:hover .bar{fill:var(--blue)}
+.chart g:hover .bar.before{fill:#7E8DA3}
+.chart .dot{fill:var(--ink);stroke:var(--white);stroke-width:2}
+.chart g:hover .dot{fill:var(--blue)}
+.minis{display:grid;gap:18px}
+.tableview{margin-top:16px}
+.tableview table{border-collapse:collapse;margin-top:12px;font-size:14.5px;background:var(--white)}
+.tableview th,.tableview td{text-align:left;padding:6px 12px;border-bottom:1px solid var(--grid)}
+.tableview th{font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--white);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:3px;max-width:260px;z-index:10;opacity:0;transition:opacity .1s}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
+
+.idrow{display:flex;align-items:center;gap:26px;margin-bottom:26px}
+.portrait{width:132px;height:165px;object-fit:cover;border-radius:3px;border:1px solid var(--grid);background:var(--white);padding:4px;flex:none}
+.hero-grid h1{font-size:clamp(44px,5.6vw,76px);margin:0 0 10px;white-space:nowrap}
+.hero-grid .role-line{margin:0}
+@media (max-width:520px){.idrow{flex-direction:column;align-items:flex-start;gap:16px}.portrait{width:112px;height:140px}.hero-grid h1{white-space:normal}}
+
+.questions{margin:14px 0 0;padding-left:1.4em;max-width:68ch}
+.questions li{margin:6px 0}
+.questions li::marker{font-weight:600;color:var(--blue)}
+.rcard p{font-size:15px}
+.rk{display:block;font-size:12.5px;color:var(--graphite)}
+.ch.two{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.ch.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="draft" id="draftBanner" hidden>
+  <div class="wrap">Draft. Text in <mark>yellow</mark> still needs checking. It covers inferred details, figures without a stated basis and items whose status is unconfirmed. Check or rewrite each one, then set <code>DRAFT = false</code> near the bottom of this file.</div>
+</div>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Sections">
+    <a class="me" href="#top">Shashanka B R</a>
+    <a href="#domains">Domains</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#cases">Case studies</a>
+    <a href="#earlier">Earlier work</a>
+    <a href="#industries">Industries</a>
+    <a href="#research">Research</a>
+    <a href="#ip">IP</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#artefacts">Artefacts</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="idrow">
+          <img class="portrait" src="photo.jpg" width="400" height="500" alt="Portrait of Shashanka B R">
+          <div>
+            <h1>Shashanka B R</h1>
+            <p class="role-line">AI FDE Architect, IBM</p>
+          </div>
+        </div>
+        <p class="lede">AI architect specialising in multimodal, agentic and distributed AI systems. I lead the design and delivery of enterprise GenAI solutions on IBM watsonx, from problem definition and architecture through implementation, evaluation, governance and production operations.</p>
+        <p class="meta">My practice combines hands-on engineering, enterprise architecture, applied research and invention, with 10+ years of experience across 15+ industries. Based in Bangalore. M.Tech, VLSI and Embedded Systems.</p>
+      </div>
+      <figure class="stackfig" aria-labelledby="stackCap">
+        <figcaption id="stackCap">Scope of work: every layer of an enterprise AI system</figcaption>
+        <ol class="stack-layers">
+          <li><b>Governance and operations</b><span>Evaluation gates, tracing, model risk, SLOs</span></li>
+          <li><b>Agents and orchestration</b><span>LangGraph, watsonx Orchestrate, tool control</span></li>
+          <li><b>Serving and inference</b><span>vLLM, gRPC, multi-LoRA, edge, autoscaling</span></li>
+          <li><b>Models</b><span>Vision-language, fine-tuning, computer vision</span></li>
+          <li><b>Data and signals</b><span>Documents, video, sensors, streams</span></li>
+        </ol>
+      </figure>
+    </div>
+
+    <dl class="impact" aria-label="Impact at a glance">
+      <div><dt>30+</dt><dd><b>Enterprise GenAI pilots</b>Across IBM client engagements</dd></div>
+      <div><dt>15</dt><dd><b>Production deployments</b>Converted from the pilot portfolio</dd></div>
+      <div><dt>~$10M</dt><dd><b>ARR impact</b>Associated with those engagements</dd></div>
+      <div><dt>80+</dt><dd><b>Invention disclosures</b>Personally submitted at IBM</dd></div>
+      <div><dt>300+</dt><dd><b>AI engineers trained</b>Across geographies</dd></div>
+    </dl>
+  </header>
+</div>
+
+<main>
+  <section id="domains">
+    <div class="wrap">
+      <div class="sec-head"><h2>Architecture domains</h2><p>My work falls into three areas. The case studies below are grouped the same way.</p></div>
+      <div class="pillars" id="pillarCards"></div>
+    </div>
+  </section>
+
+  <section id="outcomes">
+    <div class="wrap">
+      <div class="sec-head"><h2>Reported outcomes</h2><p>Figures as reported for each project. The case studies explain how each was measured.</p></div>
+      <div class="charts">
+        <figure class="chart wide">
+          <figcaption><b>Improvement against each project's baseline</b><span>Percentage change in the metric named, by project</span></figcaption>
+          <div id="chImprove"></div>
+        </figure>
+        <figure class="chart">
+          <figcaption><b>Before and after</b><span>Three outcomes with stated start and end values</span></figcaption>
+          <div id="chBefore" class="minis"></div>
+        </figure>
+        <figure class="chart">
+          <figcaption><b>Latency in production</b><span>Milliseconds, log scale. Lower is faster.</span></figcaption>
+          <div id="chLatency"></div>
+        </figure>
+      </div>
+      <details class="tableview"><summary>Show these figures as a table</summary><div id="chTable"></div></details>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Enterprise case studies at IBM</h2>
+        <p>Each case study gives its status, my contribution and how its figures were measured. <button class="ghost" id="toggleAll" type="button">Expand all</button></p>
+      </div>
+      <div id="caseGroups"></div>
+    </div>
+  </section>
+
+  <section id="earlier">
+    <div class="wrap">
+      <div class="sec-head"><h2>Earlier work</h2><p>Healthcare, lending and applied computer vision before IBM. All of it shipped to production.</p></div>
+      <div id="roles"></div>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="wrap">
+      <div class="sec-head"><h2>Industries</h2><p>Grouped by how directly I worked in each one. Client names are withheld.</p></div>
+      <div id="industryGroups"></div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head"><h2>Research and systems engineering</h2></div>
+      <div class="thesis">
+        <blockquote>Efficient and reliable runtimes for multimodal and agentic AI systems.</blockquote>
+        <p>I study how AI systems can manage memory, computation, data movement and execution under resource limits, especially when many agents, models and modalities share the same distributed infrastructure.</p>
+        <p>Publications are listed on <a href="https://scholar.google.com/citations?user=-ictJaIAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+        <p>My longer-term direction is <b>Intellectual Runtime Systems</b>: treating an agent's reasoning as something the runtime can schedule, checkpoint and move between machines, the way an operating system treats processes.</p>
+      </div>
+      <h3 class="subhead">How I approach research</h3>
+      <div class="grid tight" id="approachGrid"></div>
+      <h3 class="subhead">Open questions I'm working on</h3>
+      <ol class="questions" id="questionList"></ol>
+      <div id="researchGroups"></div>
+    </div>
+  </section>
+
+  <section id="ip">
+    <div class="wrap">
+      <div class="sec-head"><h2>Intellectual property</h2><p>Titles and the problem each addresses. Technical details are withheld.</p></div>
+      <div class="patent-note">
+        <p class="big-count">80+</p>
+        <p>invention disclosures personally submitted at IBM, many aimed at specific industry problems. These are disclosure submissions; they are not counted here as filed or granted patents. A selection, starting with the industry-facing ones:</p>
+      </div>
+      <div id="ipGroups"></div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="wrap">
+      <div class="sec-head"><h2>Technical leadership and engineering influence</h2><p>Work that changes how other engineers design and ship AI systems.</p></div>
+      <div class="grid" id="leadGrid"></div>
+    </div>
+  </section>
+
+  <section id="artefacts">
+    <div class="wrap">
+      <div class="sec-head"><h2>Public technical artefacts</h2><p>What can be read or inspected, and what is available for discussion only.</p></div>
+      <div id="artGroups"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>Capabilities</h2><p>Each row says how I've used it: in production, in architecture and delivery, or in research.</p></div>
+      <div class="layers" id="layers"></div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <div class="sec-head"><h2>Credentials and education</h2></div>
+      <div class="cred" id="credBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="mailto:shashanka300@gmail.com">shashanka300@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/shashanka-b-r">LinkedIn</a></li>
+      <li><a href="https://github.com/shashanka300">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=-ictJaIAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://medium.com/@shashanka_b_r">Medium</a></li>
+    </ul>
+    <small>Client names are withheld. Business figures describe engagement outcomes the team delivered, not revenue attributed to me alone.</small>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   Set to false once every [[highlighted]] phrase is checked.
+   ========================================================== */
+const DRAFT = false;
+
+const STATUS = {prod:"Production", asset:"Internal IBM asset", pilot:"Pilot", design:"Design / PoC", prog:"In progress"};
+
+/* ---------------- pillars ---------------- */
+const PILLARS = [
+ {id:"p-mm", t:"Multimodal AI systems", d:"Vision-language models, video intelligence, multimodal RAG, document intelligence, cross-modal retrieval and evaluation."},
+ {id:"p-dist", t:"Distributed AI and inference", d:"Model serving, inference scheduling, KV-cache management, streaming, edge inference, autoscaling and observability.", extra:[["Self-scaling inference cluster (research)","#research"],["KV-cache scheduling for agent runtimes (research)","#research"]]},
+ {id:"p-agent", t:"Agentic enterprise architectures", d:"Agentic RAG, workflow orchestration, tool integration, agent memory, governance and evaluation for production agents."}
+];
+
+/* ---------------- IBM case studies ---------------- */
+const CASES = [
+/* ===== Agentic enterprise ===== */
+{
+  p:"p-agent", st:"prod",
+  t:"Enterprise GenAI adoption and productionisation",
+  sum:"The core of my AI FDE Architect role: taking 30+ enterprise GenAI pilots from customer discovery to production, and making each pilot the first release of a real system rather than a demo.",
+  ind:"Energy, banking, insurance, healthcare, retail, consumer goods, manufacturing, automotive, real estate, technology services",
+  contrib:"Lead architect across engagements; hands-on on core components", scale:"30+ pilots, 15 in production, 11 new clients",
+  out:["15 of 30+ pilots converted to production deployments","11 new enterprise clients onboarded","PoC-to-production time cut by 60%","~$10M ARR impact associated with these engagements"],
+  basis:"Pilot and deployment counts are from the engagement portfolio. ARR is business impact associated with the engagements, delivered as a team. [[The 60% is measured against the previous average PoC-to-production time; state that baseline.]]",
+  problem:"Clients wanted GenAI but pilots stalled between a good demo and go-live. [[Security reviews arrived late, data access was negotiated per project, and success was never defined in numbers.]]",
+  flow:["Discovery and problem framing with client SMEs","Constraints: data, security, latency, cost","Choose a blueprint: RAG, agent or fine-tune","Build core components on watsonx","Evaluation, governance and security review","Production handover"],
+  phases:[["[[Weeks 1–2]]","Discovery workshop, success metrics, data access agreed."],["[[Weeks 3–6]]","PoC built on a reusable reference blueprint."],["[[Weeks 7–12]]","Hardening, security and model-risk review, load testing."],["[[Month 4 onward]]","Production rollout, monitoring and handover."]],
+  ch:[
+    ["Every pilot was being built from scratch, so lessons didn't carry across clients.","Turned recurring patterns into reference blueprints and starter repositories for RAG, agentic workflows, fine-tuning and observability.","PoC-to-production time down 60%."],
+    ["Compliance and security reviews blocked go-live after the build was done.","Moved watsonx.governance, model-risk documentation and data-handling review into week one.","[[Reviews ran alongside the build instead of after it.]]"],
+    ["Pilots were judged on demo impressions, which rarely convinced the budget owner.","Agreed measurable acceptance criteria and a golden evaluation set with client SMEs before writing code.","15 of 30+ pilots converted to production."]
+  ],
+  learned:"The reusable part of an engagement is rarely the model. It is the evaluation set, the governance path and the integration pattern.",
+  stack:["watsonx.ai","watsonx.governance","watsonx Orchestrate","Granite","Llama","LangGraph","Design Thinking"]
+},
+{
+  p:"p-agent", st:"prod",
+  t:"Multimodal agentic RAG reference architecture",
+  sum:"Agentic RAG on LangGraph that became the standard reference architecture across four IBM business units.",
+  ind:"Cross-industry",
+  contrib:"Lead architect and hands-on implementer", scale:"5,000+ concurrent users",
+  out:["55% better retrieval accuracy than a BM25 baseline","5,000+ concurrent enterprise users","Adopted as the reference architecture by 4 IBM business units"],
+  basis:"[[Retrieval accuracy: state the metric (e.g. recall@k or answer accuracy), the evaluation set size and the corpus.]] Concurrency is from production load.",
+  problem:"Enterprise documents mix text, tables, charts and scanned pages. Text-only chunking and single-shot retrieval missed much of the answer, and each team was building its own RAG stack.",
+  flow:["Layout-aware ingestion with Docling","Modality-aware chunking","Hybrid retrieval: BM25, dense, reranker","LangGraph planner","Retrieve, grade, rewrite (bounded)","Cited answer with guardrails"],
+  phases:[["[[Quarter 1]]","Prototype on one client corpus; chunking experiments."],["[[Quarter 2]]","Agent graph, evaluation harness and concurrency hardening."],["[[Quarter 3 onward]]","Packaged as a configurable reference and adopted by other business units."]],
+  ch:[
+    ["Tables and figures were split apart by text chunking, so their facts couldn't be retrieved.","Modality-aware chunking that keeps tables, figures and captions as units with their own embeddings. This became my chunking survey.","A large share of the 55% retrieval gain."],
+    ["Agent loops could run without limit, so latency and cost were unpredictable.","Bounded the graph: a relevance grader, a cap on rewrites and a fallback answer path.","[[Predictable latency per query.]]"],
+    ["5,000+ concurrent users overloaded the first design.","Stateless graph workers, an external checkpointer, async I/O and embedding caches.","Steady service at 5,000+ concurrent users."],
+    ["Every business unit wanted its own variant.","Made retrievers, tools and prompts pluggable through configuration.","Adopted by 4 business units."]
+  ],
+  learned:"The difference between a workflow with LLM calls and an agent is state, validation and failure handling. Those, not the prompt, decide whether it survives production.",
+  stack:["LangGraph","LangChain","Docling","Hybrid search","Rerankers","Kubernetes"]
+},
+{
+  p:"p-agent", st:"prod",
+  t:"AI governance built into delivery",
+  sum:"As watsonx.gov single point of contact and AI governance SME, I make model risk, access control, evaluation and traceability part of the architecture rather than a final compliance step.",
+  ind:"Regulated industries and public sector",
+  contrib:"Governance SME and SPOC", scale:"[[Engagements covered]]",
+  out:["Governance controls designed in from week one of each engagement","[[Outcome, e.g. audits passed or review time saved]]"],
+  basis:"[[Add scope: which engagements and what was measured.]]",
+  problem:"Regulated clients can't put an AI system into production without evidence of how it was tested, who can use it and what it did. Adding that after the build delays go-live.",
+  flow:["Use-case risk assessment","Model and prompt inventory","Evaluation and monitoring metrics","Access control and data handling","Traceability of agent actions","Audit-ready reporting"],
+  phases:[["Design","Risk assessment and control design."],["Build","Evaluations and traces wired in."],["Run","Monitoring and periodic review."]],
+  ch:[
+    ["Agents take actions, so output checks alone aren't enough.","Trace every tool call and decision, and restrict agents to allow-listed tools.","[[Each agent action can be audited.]]"],
+    ["Governance seen as a blocker by delivery teams.","Shipped governance as reusable templates inside the reference blueprints.","[[Adopted by default in new engagements.]]"]
+  ],
+  learned:"Governance is cheapest when it is part of the blueprint.",
+  stack:["watsonx.governance","Evaluation","Traceability","Access control"]
+},
+{
+  p:"p-agent", st:"prog",
+  t:"Legislation search assistant",
+  sum:"Retrieval-augmented assistant over legislation with multi-user chat and keyword search, running on IBM Code Engine with Cloud Object Storage.",
+  ind:"Public sector",
+  contrib:"Architect and implementer", scale:"[[Users / document count]]",
+  out:["Multi-user chat and keyword search live","Evaluating a managed OpenRAG backend on watsonx.data"],
+  basis:"[[Add usage once measured.]]",
+  problem:"Staff need fast, cited answers across large, frequently amended legislative text.",
+  flow:["Ingestion pipeline","Cloud Object Storage","RAG server on Code Engine","Chat UI and keyword search"],
+  phases:[["Phase 1","Ingestion pipeline and RAG server."],["Phase 2","User management, relational store and SSO."],["Phase 3","Accuracy work and backend evaluation."]],
+  ch:[
+    ["The client couldn't use Azure / Entra ID for SSO.","[[Chose an alternative identity provider.]]","[[Outcome]]"],
+    ["Choosing between the current stack and managed OpenRAG.","Evaluated only the managed watsonx.data option, as the client required.","[[Decision pending.]]"]
+  ],
+  stack:["IBM Code Engine","Cloud Object Storage","RAG","watsonx.data"]
+},
+{
+  p:"p-agent", st:"design",
+  t:"Outbound email data-loss prevention with watsonx Orchestrate",
+  sum:"watsonx Orchestrate classifies outbound mail while the existing Symantec DLP stays the enforcement layer.",
+  ind:"Enterprise security, cross-industry",
+  contrib:"Architect", scale:"[[Mailbox count]]",
+  out:["AI classification added without replacing the existing DLP investment","Incidents land in the existing DLP dashboard"],
+  basis:"Design and proof of concept.",
+  problem:"Rule-based DLP missed sensitive content that only context reveals, but the security team had to keep Symantec as the system of record.",
+  flow:["Exchange transport rule and moderation","Microsoft Graph","Orchestrate classifier","Verdict in a mail header","Symantec gateway enforces","DLP incident dashboard"],
+  phases:[["Step 1","Compared four hook points."],["Step 2","Design and proof of concept."]],
+  ch:[
+    ["Four possible hook points with different guarantees: Outlook add-in, Graph notifications, transport rule plus moderation, gateway chain.","Picked transport rule plus moderation, the only one where watsonx makes the block decision before mail leaves.","Enforcement that no client-side plug-in can bypass."],
+    ["Two systems need to agree on a verdict.","A single header contract the gateway acts on.","No changes to DLP policy logic."]
+  ],
+  stack:["watsonx Orchestrate","Exchange Online","Microsoft Graph","Symantec DLP"]
+},
+{
+  p:"p-agent", st:"pilot", compact:true,
+  t:"Agentic workflow automation for an industrial manufacturer",
+  sum:"[[Describe the workflow automated, the agents and tools involved, and the outcome.]]",
+  ind:"Manufacturing and industrial", contrib:"[[Your role]]", scale:"[[Scale]]",
+  stack:["watsonx Orchestrate","LangGraph","[[Systems integrated]]"]
+},
+
+/* ===== Multimodal ===== */
+{
+  p:"p-mm", st:"asset",
+  t:"Video RAG: from client PoC to a global IBM asset",
+  sum:"Began as a proof of concept for a sports and entertainment client (match analysis and commentary translation), was reused for banking, consumer-goods and technology-services clients, then scaled into an internal IBM asset used worldwide.",
+  ind:"Sports and entertainment, banking, consumer goods, technology services",
+  contrib:"Lead architect and core engineer", scale:"4 industries, then a global internal asset",
+  out:["Reused across four industries without a rewrite","Became a global internal IBM asset","Evaluation method covering semantic relevance, SPICE, CLIP score, LLM-as-judge and drift"],
+  basis:"Status and reuse are verifiable inside IBM. [[Add evaluation results you can share.]]",
+  problem:"Questions about video (\"show me every counter-attack in the second half\") need what is on screen, what is said and when, together. RAG over transcripts alone misses the visual moment.",
+  flow:["Scene and shot segmentation","Keyframe sampling","ASR, translation and captioning","Time-aligned multimodal index","Agentic retrieval returns clips","Evaluation: relevance, SPICE, CLIP, LLM judge, drift"],
+  phases:[["[[About 6 weeks]]","Sports and entertainment PoC."],["[[Following months]]","Reuse for banking, consumer-goods and technology-services demos, with a formal evaluation method."],["[[Later]]","Hardened and published as an internal asset."]],
+  ch:[
+    ["Embedding every frame was too slow and too expensive.","Scene-change detection with keyframe sampling, so only frames where something changes are indexed.","[[Much smaller index at similar recall.]]"],
+    ["Commentary and on-screen action drift out of sync.","Time-windowed index entries that merge ASR text, captions and visual embeddings for the same span.","Answers come back as the right clips."],
+    ["\"It looks right\" isn't evidence for an enterprise buyer.","Combined metrics: semantic relevance, SPICE for captions, CLIP score for image-text match, LLM-as-judge for answers, and drift tracking over time.","A repeatable quality report per deployment."],
+    ["Each new client looked like a new build.","Moved domain specifics (taxonomies, prompts, languages) into configuration.","Four industries served from one codebase."]
+  ],
+  learned:"Reuse came from separating the domain from the pipeline, and adoption came from the evaluation report.",
+  stack:["Multimodal embeddings","ASR","Translation","CLIP","LangGraph","watsonx.ai"]
+},
+{
+  p:"p-mm", st:"prod",
+  t:"Multimodal LLM: adaptation to production serving",
+  sum:"Adapted a vision-language model for a client domain[[ (tokenizer extension, cross-modal alignment fine-tuning)]] and built its serving stack, and ran it as a production service. Built on pre-trained components rather than trained from scratch.",
+  ind:"[[Industry]]",
+  contrib:"Architect and core engineer", scale:"120K+ requests/day, p99 < 700 ms",
+  out:["Serving 120K+ requests per day","p99 latency under 700 ms with vLLM, batching and gRPC"],
+  basis:"[[Request volume from production logs; p99 measured at the gRPC gateway over (period).]]",
+  problem:"[[The client needed image-plus-text understanding on data that could not leave its environment, at latency that off-the-shelf VLMs could not meet.]]",
+  flow:["Domain-extended tokenizer","Vision encoder","Projection and cross-modal alignment","Decoder LM","vLLM with continuous batching","gRPC streaming API"],
+  phases:[["[[Month 1–2]]","Tokenizer design and paired image-text data pipeline."],["[[Month 3–4]]","Alignment fine-tuning with the language model frozen."],["[[Month 5]]","Instruction tuning and evaluation."],["[[Month 6]]","Serving stack, load tests and rollout."]],
+  ch:[
+    ["Visual tokens took up most of the context window and pushed latency up.","[[Pooled each image into a fixed, small budget of visual tokens.]]","Prompt length stayed predictable and inside the p99 budget."],
+    ["Early checkpoints ignored the image and answered from language priors.","Staged training: projector first with the LM frozen, then unfreeze[[, with hard negative image-text pairs]].","[[Grounding accuracy rose on the held-out set.]]"],
+    ["Domain terms split into many sub-word tokens.","Extended the tokenizer with domain tokens, initialised from the mean of their sub-word embeddings.","[[Shorter sequences and better handling of domain terms.]]"],
+    ["Tail latency spiked under bursty traffic.","vLLM continuous batching, request bucketing by size, gRPC streaming and warm replicas.","p99 under 700 ms at 120K+ requests/day."]
+  ],
+  stack:["PyTorch","Transformers","vLLM","gRPC","Kubernetes"]
+},
+{
+  p:"p-mm", st:"prod",
+  t:"Vision and agents for robotic manufacturing and warehouses",
+  sum:"Edge vision models paired with agentic orchestration for picking, sorting and quality inspection.",
+  ind:"Manufacturing and supply chain",
+  contrib:"Design and deployment lead", scale:"[[Stations / sites]]",
+  out:["Defect escape rate down 86%","Order-fulfilment cycle time down 88%"],
+  basis:"[[Baseline period, sites covered and how defect escape was counted.]]",
+  problem:"Manual inspection let defects through, and fixed robot programs couldn't keep up with changing products.",
+  flow:["Station cameras","Edge detection and segmentation","Deterministic control fast path","Agent for exceptions and planning","Robot controllers via allow-listed tools"],
+  phases:[["[[Month 1]]","Station survey, data capture, baseline defect rates."],["[[Month 2–3]]","Edge models and fast path."],["[[Month 4]]","Agentic orchestration and rollout."]],
+  ch:[
+    ["Glare and lighting changes caused false detections.","Controlled lighting where possible, heavy augmentation, and active learning from misclassified items.","[[Stable precision across shifts.]]"],
+    ["An LLM agent is too slow for a control loop.","Deterministic edge path for real-time actions; agents only for exceptions, re-planning and operator questions.","Real-time control stayed on the edge."],
+    ["New products kept arriving.","FastSAM-based segmentation for zero-shot isolation plus a quick fine-tune pipeline.","[[New products onboarded in days.]]"],
+    ["Agents acting on physical equipment is a safety risk.","Agents act only through an allow-listed tool API with hardware interlocks.","[[No unsafe actions in production.]]"]
+  ],
+  stack:["YOLO","FastSAM","Edge AI","LangGraph"]
+},
+{
+  p:"p-mm", st:"prod",
+  t:"Real-time surveillance analytics",
+  sum:"Analytics across aerial and mounted cameras with edge detection, tracking and agentic correlation of events.",
+  ind:"[[Public safety and security]]",
+  contrib:"Design lead", scale:"1,000+ live streams",
+  out:["About 1 s average detection latency","4 s worst case across varied terrain"],
+  basis:"[[Latency measured from frame capture to alert, over (period).]] [[Confirm production status.]]",
+  problem:"Sending 1,000+ live streams to a central server costs too much, and operators were flooded with duplicate alerts.",
+  flow:["Aerial and mounted cameras","Edge decode, detection and tracking","Events and short clips upstream","Correlation agent across cameras and time","Operator alerts"],
+  phases:[["[[Month 1–2]]","Edge models and tracking."],["[[Month 3]]","Event correlation and operator console."],["[[Month 4]]","Scale-out to 1,000+ streams."]],
+  ch:[
+    ["Bandwidth for 1,000+ streams.","Processed on the edge and sent only events and short clips.","[[Large cut in backhaul traffic.]]"],
+    ["Aerial footage has tiny objects and changing altitude.","Tiled inference and altitude-aware model selection.","[[Better recall on small objects.]]"],
+    ["The same incident raised many alerts.","Spatial and temporal correlation by an agent before alerting.","[[Fewer, merged alerts.]]"],
+    ["Weak links blew up latency.","Adaptive frame rate and resolution under backpressure.","Worst case held at 4 s."]
+  ],
+  stack:["Edge AI","Multi-object tracking","Event correlation","Agents"]
+},
+{
+  p:"p-mm", st:"pilot", compact:true,
+  t:"Video intelligence for cruise ships",
+  sum:"Real-time video analytics with event detection, person tracking and agentic reasoning over events on board. [[Add scope and outcome.]]",
+  ind:"Travel and maritime", contrib:"[[Your role]]", scale:"[[Cameras / ships]]",
+  stack:["Video analytics","Person tracking","Agents"]
+},
+
+/* ===== Distributed ===== */
+{
+  p:"p-dist", st:"prod",
+  t:"Real-time IoT streaming platform on Confluent",
+  sum:"Kafka and Flink SQL platform that unifies 50+ sensor and telemetry sources, with pluggable ML inference and LangGraph agents consuming the streams.",
+  ind:"Industrial operations",
+  contrib:"Lead architect", scale:"50+ heterogeneous sources",
+  out:["Integration effort down 60%","Sub-second anomaly detection","Predictive maintenance and plain-language questions on live data"],
+  basis:"[[Integration effort: engineer-days per new source, before and after.]]",
+  problem:"Every new sensor or telemetry source was a custom integration, and analytics ran on stale batch data.",
+  flow:["Connectors","Schema Registry","Flink SQL: windows, enrichment, rules","Pluggable ML inference","Materialised views","LangGraph agent consumers","Databricks lineage"],
+  phases:[["[[Month 1]]","Source inventory and canonical schema."],["[[Month 2]]","Flink pipelines and inference plug-ins."],["[[Month 3]]","Agent consumers and lineage."]],
+  ch:[
+    ["Schemas differed per vendor and changed with firmware updates.","Schema Registry with compatibility rules and a canonical event model.","Integration effort down 60%."],
+    ["Late and out-of-order events broke window results.","Event-time processing with watermarks and allowed lateness.","[[Correct aggregates under network jitter.]]"],
+    ["Model inference stalled the stream.","Async inference with timeouts and a rule-based fallback score.","Sub-second anomaly detection."],
+    ["Agents can't reason over raw topics.","Agents query materialised views kept current by Flink.","Operators can ask about live state in plain language."]
+  ],
+  stack:["Confluent Kafka","Flink SQL","Schema Registry","Databricks","LangGraph"]
+},
+{
+  p:"p-dist", st:"prod",
+  t:"Domain fine-tuning and multi-adapter serving",
+  sum:"Fine-tuned LLaMA, Granite, Gemma and Mistral for 10+ client domains, served as adapters on shared base models.",
+  ind:"Cross-industry",
+  contrib:"Technical lead", scale:"10+ domains, adapters in 15 production deployments",
+  out:["Training cost down 35%","Adapters active in 15 production deployments"],
+  basis:"[[Cost compared with full fine-tuning per client on the same hardware.]]",
+  problem:"Clients needed domain language and formats that prompting couldn't deliver, but a full model per client was too expensive to run and maintain.",
+  flow:["Data curation and de-duplication","Base-model bake-off","QLoRA adapters on a 4-bit base","Domain and general evaluation","Adapter registry","Multi-LoRA serving on vLLM"],
+  phases:[["[[Weeks 1–2]]","Data audit, augmentation, evaluation set."],["[[Weeks 3–4]]","Bake-off and adapter training."],["[[Weeks 5–6]]","Regression evaluation and deployment."]],
+  ch:[
+    ["Client datasets were small and noisy.","Teacher-model synthetic augmentation with human review, plus de-duplication.","[[Usable training sets in weeks.]]"],
+    ["Fine-tuned models lost general ability.","Mixed in general instruction data, kept ranks low, gated releases on general benchmarks too.","[[No measurable drop on general tasks.]]"],
+    ["A full model per client multiplied GPU cost.","Adapter-only training with multi-LoRA serving on a shared base.","Training cost down 35%."]
+  ],
+  stack:["QLoRA","PEFT","Hugging Face","vLLM","Granite","Llama","Gemma","Mistral"]
+},
+{
+  p:"p-dist", st:"prod",
+  t:"LLMOps: evaluation gates, tracing and SLOs",
+  sum:"CI/CD and observability for LLM and agent systems, so quality regressions are caught before release rather than reported by clients.",
+  ind:"Cross-industry",
+  contrib:"Architect", scale:"Client deployments [[number]]",
+  out:["Mean time to detect down 45%","99.2% SLA adherence across client commitments"],
+  basis:"[[MTTD compared over equal periods before and after; SLA over (period).]]",
+  problem:"LLM systems fail quietly: no error, just a worse answer. Uptime monitoring missed most incidents.",
+  flow:["Golden-set evals as a CI gate","LangTrace spans per agent step and tool call","OpenSearch dashboards","CloudWatch SLO alarms","Online sampling with LLM-as-judge"],
+  phases:[["[[Month 1]]","Tracing across the agent graph."],["[[Month 2]]","Evaluation gates in CI."],["[[Month 3]]","SLO alerting and dashboards."]],
+  ch:[
+    ["Quality regressions shipped because nothing failed.","Regression evals on golden sets as a blocking CI step, plus online sampling scored by an LLM judge.","[[Regressions caught before release.]]"],
+    ["Multi-agent traces couldn't be followed end to end.","Propagated trace IDs through every LangGraph node and tool call.","One trace per user request."],
+    ["Too many alerts, so real ones were missed.","Alerts on SLOs and error-budget burn instead of raw thresholds.","MTTD down 45%."]
+  ],
+  stack:["LangTrace","OpenSearch","CloudWatch","CI/CD","LLM-as-judge"]
+}
+];
+
+/* ---------------- earlier roles (no dates) ---------------- */
+const ROLES = [
+{
+  id:"yubi", co:"Yubi", title:"Senior Data Science Engineer",
+  ctx:"Banking and lending. Built the document AI in front of loan decisions.",
+  projects:[
+  {st:"prod",t:"OCR-free financial document understanding",ind:"Banking and lending",
+    sum:"A transformer pipeline that reads financial documents directly from page images, with RAG for analyst questions.",
+    contrib:"Lead engineer", scale:"1,000+ documents/day, 30+ analysts",
+    out:["Processing time from 3 days to 6 hours","Credit decision cycles 35% faster"],
+    problem:"Bank statements, financials and KYC documents arrived as scans in many layouts. OCR-then-parse pipelines broke on each new layout, and analysts re-keyed data by hand.",
+    flow:["Page images","Deskew and denoise","[[OCR-free document transformer]]","Field extraction","Reconciliation checks","RAG for analyst Q&A","Analyst review"],
+    phases:[["[[Months 1–2]]","Data collection and labelling."],["[[Months 3–5]]","Model training and extraction."],["[[Months 6–8]]","Reconciliation, analyst UI and rollout."]],
+    ch:[
+      ["Skewed scans and dozens of layouts.","Image pre-processing plus training on synthetic layouts generated from templates.","[[Robust to new layouts without retraining.]]"],
+      ["A wrong number in a financial field is worse than a blank.","Arithmetic reconciliation (totals, running balances) and confidence thresholds that send uncertain fields to a person.","[[Errors routed to review, not decisions.]]"],
+      ["Statements run to hundreds of pages.","Page-level processing with document-level aggregation.","1,000+ documents a day."]
+    ],
+    stack:["Transformers","RAG","PyTorch","AWS"]},
+  {st:"prod",t:"Visual question answering for loan analysis",ind:"Banking and lending",
+    sum:"Analysts ask questions of document images directly instead of searching through them.",
+    contrib:"Lead engineer", scale:"40+ lending partners",
+    out:["Analyst productivity up 40%","Supports $300M+ in monthly loan assessments"],
+    problem:"Every lending partner wanted different checks, and hard-coded extraction couldn't keep up.",
+    flow:["Document image","Prompt template by document type","Visual QA model","Answer with source region"],
+    phases:[["[[Month 1]]","Prompt library by document type."],["[[Month 2–3]]","Grounding and rollout to partners."]],
+    ch:[
+      ["Prompts that worked for one partner failed for the next.","Templates by document type with a few-shot example library.","Rolled out to 40+ partners."],
+      ["Analysts didn't trust ungrounded answers.","Returned the source region with every answer.","[[Higher adoption.]]"]
+    ],
+    stack:["Visual QA","Prompt engineering","Transformers"]},
+  {st:"prod",t:"GenAI microservices on AWS ECS and SQS",ind:"Banking and lending",
+    sum:"Async serving layer for all document AI workloads.",
+    contrib:"Engineer", scale:"500K+ async tasks/day",
+    out:["Above 99.5% availability across client workloads"],
+    problem:"Document jobs are long and bursty; synchronous APIs timed out.",
+    flow:["API","SQS queue","ECS workers","Results store","Webhook or polling"],
+    phases:[["[[Month 1–2]]","Queue-based architecture."],["[[Month 3]]","Autoscaling and failure handling."]],
+    ch:[
+      ["Malformed documents crashed workers repeatedly.","Dead-letter queues and idempotency keys.","No retry storms."],
+      ["Traffic spikes at month end.","Autoscaling on queue depth.","Above 99.5% availability."],
+      ["Long jobs reappeared on the queue mid-run.","Visibility-timeout heartbeats.","No duplicate processing."]
+    ],
+    stack:["AWS ECS","SQS","Docker","Python"]},
+  {st:"prod",compact:true,t:"Monocular depth estimation and tracking on the edge",ind:"[[Automotive]]",
+    sum:"Depth and tracking pipelines optimised for edge hardware.[[ Use case.]][[ Made to fit with distillation and INT8 quantisation.]]",
+    contrib:"Engineer", scale:"< 80 ms latency", stack:["Depth estimation","Tracking","Quantisation"]}
+  ]
+},
+{
+  id:"mfine", co:"MFine", title:"Senior Data Science Engineer",
+  ctx:"Healthcare. I owned the end-to-end delivery architecture for camera-based vitals.",
+  projects:[
+  {st:"prod",t:"Camera-based vitals: heart rate, blood pressure, glucose",ind:"Healthcare",
+    sum:"A phone camera replaces the wearable: a short video becomes a physiological signal, and a transformer encoder turns it into vitals estimates for remote monitoring across rural India.",
+    contrib:"Owner of end-to-end delivery architecture", scale:"30K to 150K active users in 3 months",
+    out:["5x user growth in 3 months","18% better accuracy on under-represented groups","Findings published: arXiv 2301.12943"],
+    problem:"Real-world capture is messy: poor light, movement, varied skin tones and cheap phones. Models that worked in the lab drifted in the field, especially for groups that were rare in the training data.",
+    flow:["Phone camera video","Face or fingertip region","Signal quality check","rPPG signal extraction","Transformer encoder","Vitals with confidence"],
+    phases:[["[[Months 1–3]]","Signal pipeline and baselines."],["[[Months 4–6]]","Transformer encoders and quality gating."],["[[Months 7–9]]","Cross-demographic generalisation."],["[[Months 10–13]]","Scale-out to 150K users."]],
+    ch:[
+      ["Light, motion and device variation corrupted the signal.","A signal quality index that rejects bad captures and tells the user how to retry.","[[Fewer bad readings reached the model.]] The factors are analysed in our paper."],
+      ["Accuracy dropped for under-represented groups.","Manifold learning across 3M+ records to align feature spaces across demographics.","18% better accuracy on those groups."],
+      ["Clinical trust in a camera reading.","Calibrated ranges and confidence, positioned as screening, not diagnosis.","[[Adopted by clinical teams.]]"]
+    ],
+    stack:["Transformer encoders","rPPG","Manifold learning","PyTorch"]},
+  {st:"prod",t:"Edge-AI inference for the mobile app",ind:"Healthcare",
+    sum:"Re-split work between the phone and the cluster so that 5x growth didn't mean 5x infrastructure.",
+    contrib:"Architect", scale:"150K active users",
+    out:["Mobile inference latency down 50%","5x user growth without a proportional rise in infrastructure cost"],
+    problem:"Uploading raw video and running everything server-side was slow on rural networks and scaled cost with users.",
+    flow:["On-device signal extraction","Small payload upload","Serving on Kubernetes","Autoscaling"],
+    phases:[["[[Month 1–2]]","On-device pre-processing."],["[[Month 3]]","Containerised serving and autoscaling."]],
+    ch:[
+      ["Slow uploads on weak networks.","Extracted the signal on the device and sent a small payload instead of video.","Latency down 50%."],
+      ["Cost growing with users.","Docker/Kubernetes serving with horizontal autoscaling.","5x growth without proportional cost."]
+    ],
+    stack:["Docker","Kubernetes","Edge AI"]}
+  ]
+},
+{
+  id:"adventum", co:"Adventum Advanced Solutions", title:"Lead AI Research Engineer",
+  ctx:"Healthcare and applied computer vision, deployed in hospital networks.",
+  projects:[
+  {st:"prod",t:"3D OCT segmentation and diagnostic assistance",ind:"Healthcare",
+    sum:"From raw retinal OCT volumes to clinician-ready measurements, deployed across hospital networks.",
+    contrib:"Lead engineer", scale:"[[Number of hospitals]]",
+    out:["Manual grading time down about 60% per case"],
+    problem:"Grading OCT volumes slice by slice is slow, and scanners from different vendors produce different formats and noise.",
+    flow:["Vendor-specific volume readers","Speckle denoising and retina flattening","[[2.5D]] U-Net segmentation","Thickness maps and measurements","Clinician review and report"],
+    phases:[["[[Months 1–4]]","Data readers and pre-processing."],["[[Months 5–10]]","Segmentation models."],["[[Months 11–16]]","Clinical review UI and deployment."]],
+    ch:[
+      ["Several scanner formats with heavy speckle noise.","Format adapters and a common denoise-and-flatten stage.","One model across vendors."],
+      ["Full 3D volumes didn't fit in GPU memory.","[[2.5D slab / patch-based segmentation with stitching.]]","[[Fit on available hardware.]]"],
+      ["Clinical-grade output requirements.","Doctor-in-the-loop review and versioned models.","Deployed across hospital networks."]
+    ],
+    stack:["U-Net","3D imaging","PyTorch"]},
+  {st:"prod",t:"Fundus image analysis: glaucoma, DR grading, vessels",ind:"Healthcare",
+    sum:"Glaucoma detection, diabetic retinopathy grading, and vessel and anomaly segmentation on large multi-site datasets.",
+    contrib:"Lead engineer", scale:"Multi-site datasets",
+    out:["[[Accuracy / AUC figures]]"],
+    problem:"Images from different sites and cameras vary in colour and quality, so a model trained at one site fails at another.",
+    flow:["Quality check","Colour normalisation","Disc, cup and vessel segmentation","DR grading","Report"],
+    phases:[["Phase 1","Segmentation."],["Phase 2","Grading."],["Phase 3","Multi-site validation."]],
+    ch:[["Site-to-site domain shift.","Colour normalisation and validation split by site.","[[Consistent accuracy across sites.]]"]],
+    stack:["CNNs","Segmentation","Medical imaging"]},
+  {st:"prod",compact:true,t:"Siamese and contrastive learning for rare pathologies",ind:"Healthcare",sum:"Image similarity and anomaly detection that generalises to rare conditions without re-labelling the whole dataset.",contrib:"Lead engineer",scale:"Limited labelled data",stack:["Siamese networks","Contrastive learning"]},
+  {st:"prod",compact:true,t:"ICU temperature prediction (GRU + CNN)",ind:"Healthcare",sum:"Hybrid model capturing temporal and spatial patterns, fast enough for real-time bedside monitoring.",contrib:"Architect",scale:"Real-time bedside",stack:["GRU","CNN","Time series"]},
+  {st:"prod",compact:true,t:"Detection pipelines: product isolation and number plates",ind:"[[Retail and automotive]]",sum:"Multi-stage detect, extract and recognise pipelines in production workflows.",contrib:"Engineer",scale:"Production",stack:["YOLOv4","OCR"]},
+  {st:"prod",compact:true,t:"Transformer image captioning",ind:"[[Media]]",sum:"Automated content generation. Early multimodal work that later informed the cross-modal alignment design at IBM.",contrib:"Engineer",scale:"[[ ]]",stack:["Transformers","Vision-language"]}
+  ]
+},
+{
+  id:"zen", co:"Zen Idea Labs", title:"AI Engineer",
+  ctx:"My first production ML role.",
+  projects:[
+  {st:"prod",compact:true,t:"Hybrid recommendation system",ind:"Hospitality and education",sum:"CNN image features combined with TF-IDF text features for hotel and course recommendations. Engagement up 12%.",contrib:"Engineer",scale:"+12% engagement",stack:["CNN","TF-IDF","Recommenders"]},
+  {st:"prod",compact:true,t:"On-device detection and sentiment analysis",ind:"[[Retail]]",sum:"Pipelines optimised for edge hardware that cut manual monitoring by 75%.",contrib:"Engineer",scale:"−75% manual monitoring",stack:["Edge AI","Detection","NLP"]},
+  {st:"prod",compact:true,t:"ML deployment pipelines",ind:"Hospitality and education",sum:"Custom DevOps pipelines (MongoDB, SQL) that cut release cycles from weeks to days.",contrib:"Engineer",scale:"Weeks to days",stack:["MLOps","MongoDB","SQL"]}
+  ]
+}
+];
+
+/* ---------------- industries by evidence ---------------- */
+const INDUSTRIES = [
+  {t:"Client delivery", d:"Sectors where I worked on a client project, pilot or production deployment.", items:["Banking and financial services, including lending","Insurance","Healthcare and life sciences","Energy, oil and gas","Manufacturing and supply chain","Automotive and mobility","Retail and e-commerce","FMCG and consumer goods","Commercial real estate","Government and public sector","Travel and maritime","Hospitality and education"]},
+  {t:"Demos and reused assets", d:"Sectors where my reference architectures or internal assets were demonstrated or reused.", items:["Sports and entertainment","IT and technology services","Semiconductor"]},
+  {t:"Research applicability", d:"Sectors where my research and inventions could apply. No delivery claimed.", items:["Smart infrastructure","Transportation","Legal","Accessibility"], weak:true}
+];
+
+/* ---------------- research groups ---------------- */
+const APPROACH = [
+ {t:"Start at the systems layer",p:"I treat LLM serving as an operating-systems problem: the KV cache is virtual memory, eviction is page replacement, an agent is a long-running process. My VLSI background makes the hardware constraint the starting point, not an afterthought."},
+ {t:"Read the prior art before building",p:"Before committing to adaptive visual-token routing for VLMs, a literature sweep showed the core idea was already published (AVG-LLaVA). I re-scoped to what was still open: per-region token budgets and the gap to an oracle router."},
+ {t:"Question the textbook assumption",p:"Classic optimal caching (Belady) assumes any item can be evicted on its own. KV-cache blocks can't: a block is useless without the blocks before it. That changes what \"optimal\" means for agent workloads, and it is the theory question behind my KV-cache paper."},
+ {t:"Prove what can be proved",p:"For shared agent memory I wanted a guarantee, not a heuristic: a structure whose recall does not degrade however many times replicas are merged, with bounds stated in closed form."},
+ {t:"Let measurement decide",p:"I write kill criteria before running experiments, compare against compute-matched baselines, compute verdicts from logs rather than by hand, and write up negative results. Once a design is frozen, the next change comes from data, not from another round of revision."}
+];
+const QUESTIONS = [
+ "Scheduling: how should a runtime schedule reasoning work whose cost, value and dependencies change while it runs?",
+ "Memory: what memory hierarchy suits long-lived agents, balancing latency, capacity and consistency?",
+ "Distribution: how can stateful reasoning be checkpointed and moved across machines while staying correct when parts fail?",
+ "Resources: how should different models and accelerators be allocated under joint latency, energy and cost limits?"
+];
+const RESEARCH = [
+ {g:"AI runtime and resource management", items:[
+  {t:"Intellectual Runtime Systems",when:"Long-term research direction",q:"Today's runtimes see each model call as an isolated request. The dependencies and evolving state that make up an agent's reasoning are invisible to the scheduler and the memory manager.",a:"Proposal: make the reasoning process a first-class runtime object that can be scheduled, suspended, checkpointed and migrated, drawing on operating systems, distributed systems and computer architecture.",st:"Research proposal"},
+  {t:"KV-cache replacement for agent runtimes",when:"Target venue: MLSys",q:"How far are deployed KV-cache eviction policies from the best achievable on agent workloads, and can events an agent runtime already emits (fork, merge, checkpoint, terminate) predict which blocks will be reused?",a:"Defined the optimum correctly for prefix-dependent blocks first, then designed the study to measure the gap on unmodified vLLM traces before building any new policy.",st:"Measurement phase"},
+  {t:"Self-scaling distributed inference cluster",when:"Independent build and book",q:"What does it take to serve LLMs across machines when you build every layer yourself?",a:"Request routing with consistent hashing for cache affinity, KV-cache locality, a block allocator and feedback-controlled (PID) autoscaling, written up milestone by milestone.",link:["Code on GitHub","https://github.com/shashanka300/Distributed-LLM-inference"],st:"Built"}
+ ]},
+ {g:"Agent memory and coordination", items:[
+  {t:"Merge-safe memory for multi-agent systems",when:"Research",q:"Can agents share and replicate memory, and still route a query to the right replica, without recall degrading as copies merge?",a:"Started from a broad idea, used a prior-art sweep to narrow it to the one part that was new, then worked out a construction with closed-form recall and false-hit bounds.",st:"Theory developed"}
+ ]},
+ {g:"Multimodal representation and retrieval", items:[
+  {t:"Chunking strategies for multimodal AI",when:"First author, arXiv 2512.00185",q:"How should text, tables, images, audio and video be split for retrieval, and what does each choice cost?",a:"Survey and taxonomy, grounded in the retrieval failures seen in production agentic RAG.",link:["Read on arXiv","https://arxiv.org/abs/2512.00185"],st:"Published"},
+  {t:"Query-conditioned visual token budgets",when:"VLM efficiency",q:"VLMs spend the same visual tokens on \"what colour is the car?\" as on \"count the pedestrians\". Can the query decide the budget?",a:"Mapped 15+ related papers, found the core idea already published, and re-scoped to open gaps: per-region budgets, compute-penalised training and the oracle gap.",st:"Scoped"},
+  {t:"Evaluating video question answering",when:"From the Video RAG asset",q:"How do you show an enterprise buyer that video answers are right, not just plausible?",a:"Combined semantic relevance, SPICE, CLIP score, LLM-as-judge and drift tracking into one repeatable report.",st:"In use"}
+ ]},
+ {g:"Optimisation and classic algorithms", items:[
+  {t:"Does the e-means recipe generalise?",when:"Paper in progress",q:"A recent paper sped up k-means with running-average statistics, a cosine step schedule and dead-cluster revival. Does that recipe carry over to 13 other algorithms (GMM, HMM, ALS, LDA, IVF, HNSW and more)?",a:"Thirteen parallel tracks with kill criteria and compute-matched baselines, verdicts computed from logged curves, negative results kept.",st:"Experiments running"}
+ ]},
+ {g:"Applied systems", items:[
+  {t:"Akshar: on-device Indic handwriting OCR",when:"Kaggle Gemma 4",q:"Can a small open model read handwriting in 10 Indian scripts on a phone?",a:"QLoRA fine-tune of Gemma, deployed with the Cactus mobile runtime.",link:["Code on GitHub","https://github.com/shashanka300/Akshar_gema_kagle"],st:"Built"},
+  {t:"ForgeMind: two-camera workshop assistant",when:"Meta AI Developer Hackathon",q:"Can a fixed camera and a handheld phone stand in for a mobile robot's visual memory?",a:"A searchable visual memory of a workshop you can ask questions about.",link:["Code on GitHub","https://github.com/shashanka300/Forgemind"],st:"Built"},
+  {t:"Streaming fraud-detection harness",when:"Independent build",q:"How much of fraud detection can a streaming rule engine do before a model is needed?",a:"Flink SQL rules plus a RandomForest scorer on PaySim; runs unchanged on Redpanda or Confluent Cloud.",st:"Built"}
+ ]}
+];
+
+/* ---------------- IP: titles + problem only ---------------- */
+const IP = [
+ {g:"Disclosures by industry", items:[
+  {t:"Contactless monitoring of ICU patients",when:"Healthcare",p:"Tracking heart and breathing rate through sensors in the hospital mattress, with no wires on the patient, while filtering out the noise caused when the patient moves."},
+  {t:"Federated telemetry agents for fleets and plants",when:"Automotive, industrial IoT",p:"Predictive maintenance across vehicle fleets and industrial equipment without sending raw telemetry off the device, which protects privacy and saves bandwidth."},
+  {t:"Self-powered sensing for industrial infrastructure",when:"Energy, oil and gas, manufacturing",p:"Monitoring pipelines, tanks and pumps with sensors that need no batteries or wired power, feeding a digital twin for anomaly detection and maintenance planning."},
+  {t:"Structural fatigue prediction for storage silos",when:"Agriculture, mining, bulk materials",p:"Predicting fatigue damage and remaining life in bulk-storage silos before visible cracking, using the physics of how stored material presses on the walls."},
+  {t:"DynamicTrading: autonomous procurement negotiation",when:"Supply chain, procurement",p:"Letting an agent negotiate supplier terms within policy and adapt how fast it reacts to price changes, from volatile markets such as semiconductors and freight to stable categories."},
+  {t:"Keyframe selection for video retrieval",when:"Media and sports, retail, security",p:"Choosing which video frames to index so large video libraries stay searchable at a fraction of the processing cost. Published as two IP publications."},
+  {t:"Governance that travels with AI artefacts",when:"Banking, healthcare, public sector",p:"Once a document becomes an embedding, the link to its source and access rules is lost. This keeps provenance and policy attached as data moves into stores the owner doesn't control."},
+  {t:"Emotional incongruence detection and regulation",when:"[[Contact centres, customer service]]",p:"Noticing when what a customer says doesn't match how they say it, including dissatisfaction that builds up quietly over a conversation, so the system can respond before it escalates."},
+  {t:"Gait-phase-locked speech for legged robots",when:"Robotics, service and hospitality",p:"Making a walking robot's speech sound natural by timing pauses and breathing to its own footsteps."}
+ ]},
+ {g:"AI runtime and resource management", items:[
+  {t:"Transitive priority propagation across heterogeneous agent resources",p:"Keeping urgent agent work from being blocked by lower-priority work it depends on, across different models and hardware."},
+  {t:"Predictive memory reclamation in local LLM runtimes",p:"Freeing model memory before it runs out, based on what is likely to be needed next."},
+  {t:"Checkpoint-and-restart control for heavy-tailed agent sub-tasks",p:"Stopping agent sub-tasks that run far longer than expected from holding up the whole job."}
+ ]},
+ {g:"Agent safety and governance", items:[
+  {t:"TURF: tool-use reinforcement via environment fingerprinting",p:"Making agents use tools reliably when their runtime environment differs from the one they learned in."},
+  {t:"Token-embedded clearance for secure agent access",p:"Limiting an agent's actions to what the requesting user is cleared for and actually intended."},
+  {t:"Agent skill lineage governance",p:"[[Tracing where an agent's skills came from and who approved them.]]"},
+  {t:"RAG corpus integrity",p:"[[Detecting data that is missing or unaccounted for in a retrieval corpus.]]"},
+  {t:"Automated workflow orchestration",p:"[[Turning business processes into agent workflows with less hand-built integration.]]"}
+ ]},
+ {g:"Multimodal intelligence", items:[
+  {t:"Dynamic Video RAG",p:"[[Answering questions over video that changes or streams, not only fixed archives.]]"},
+  {t:"Unlocking video intelligence",p:"[[Making large video collections searchable and analysable.]]"},
+  {t:"Dynamic multilingual audio narration",p:"[[Generating narration for video in many languages.]]"},
+  {t:"Agentic RAG with document understanding",p:"[[Agents that answer from complex documents with tables and figures.]]"}
+ ]}
+];
+
+/* ---------------- leadership ---------------- */
+const LEAD = [
+ {t:"Engineering enablement",when:"IBM, across geographies",p:"Trained 300+ AI engineers, including GenAI and agentic AI bootcamps."},
+ {t:"Mentoring",when:"L3 mentor",p:"20–30 engineers in recurring weekly mentoring on architecture and solutioning. Mentored engineers in every role before IBM too."},
+ {t:"Architecture practice",when:"Americas National CoE",p:"Virtual Architect contributing architecture reviews and patterns to the Americas National Center of Excellence. [[Describe scope.]]"},
+ {t:"AI governance",when:"watsonx.gov",p:"Single point of contact and AI governance SME, advising engagements on model risk, evaluation and traceability."},
+ {t:"Invention enablement",when:"IBM",p:"Run invention disclosure (IDT) training and patent ideation sessions for engineering teams."},
+ {t:"Design Thinking",when:"Advocate and certified mentor",p:"Run team-wide Design Thinking sessions inside and outside IBM, including a session at MIT."},
+ {t:"Academic outreach",when:"December 2025",p:"Hosted a winter school at the Indian Institute of Science."},
+ {t:"Give-back",when:"Ongoing",p:"Volunteer at IBM give-back events."}
+];
+
+/* ---------------- artefacts ---------------- */
+const ART = [
+ {g:"Research publications", items:[
+  {t:"Google Scholar profile",when:"All publications and citations",p:"The complete, up-to-date list of my papers.",link:["View on Google Scholar","https://scholar.google.com/citations?user=-ictJaIAAAAJ&hl=en"]},
+  {t:"Chunking strategies for multimodal AI systems",when:"First author, arXiv",p:"Read for: how modality-aware chunking changes retrieval.",link:["arXiv 2512.00185","https://arxiv.org/abs/2512.00185"]},
+  {t:"Factors that affect camera-based self-monitoring of vitals in the wild",when:"Second author, arXiv",p:"Read for: what breaks camera vitals outside the lab.",link:["arXiv 2301.12943","https://arxiv.org/abs/2301.12943"]}
+ ]},
+ {g:"Open-source engineering", items:[
+  {t:"GitHub",when:"Public repositories",p:"Inspect the distributed inference cluster: scheduler, routing and autoscaler. [[Link each repository directly and say what to look at.]]",link:["github.com/shashanka300","https://github.com/shashanka300"]}
+ ]},
+ {g:"Engineering write-ups", items:[
+  {t:"Medium",when:"Articles",p:"Architecture notes on LLM systems, agents and applied AI.",link:["Read on Medium","https://medium.com/@shashanka_b_r"]},
+  {t:"Books in progress",when:"[[Status]]",p:"Distributed AI inference clusters for beginners; agentic procurement at enterprise scale."}
+ ]},
+ {g:"Available for discussion", items:[
+  {t:"Video RAG asset and demos",when:"Internal IBM asset",p:"Pipeline, evaluation method and demos across four industries."},
+  {t:"watsonx GenAI governance framework",when:"Internal IBM asset",p:"Governance path for taking GenAI pilots to production."},
+  {t:"Enterprise agentic RAG search prototype",when:"On request",p:"Reference implementation behind the agentic RAG case study."}
+ ]}
+];
+
+/* ---------------- capabilities ---------------- */
+const LAYERS = [
+ ["Multimodal AI","Production. Vision-language models, cross-modal alignment, CLIP, BLIP, visual QA, video RAG, document AI; YOLO, U-Net, FastSAM"],
+ ["Agentic AI","Architecture and delivery. LangGraph, LangChain, multi-agent RAG, MCP, watsonx Orchestrate, tool-use governance"],
+ ["Model development","Production. Training, QLoRA/PEFT fine-tuning on Llama, Granite, Gemma, Mistral; evaluation; PyTorch, TensorFlow, Hugging Face"],
+ ["Distributed inference","Production and research. vLLM, continuous batching, gRPC, KV-cache scheduling, routing, autoscaling, edge inference"],
+ ["Data and streaming","Production. Confluent Kafka, Flink SQL, Schema Registry, Databricks, watsonx.data, AWS SQS"],
+ ["Infrastructure","Production. Docker, Kubernetes, AWS, Azure, IBM Code Engine, REST"],
+ ["Governance and operations","Production. watsonx.governance, evaluation gates, LangTrace, OpenSearch, CloudWatch, Azure Monitor, CI/CD"]
+];
+
+const CRED = {
+ awarded:["watsonx.ai Practitioner Mastery","watsonx Orchestrate Practitioner Mastery","[[IBM Consulting Architect, Level 4]]","[[Agentic AI Architect, Level 4]]","IBM Generative and Agentic AI Expert – Architect","AI Governance Technical Sales, Advanced","IBM Design Thinking Advocate","[[Design Thinking Certified Mentor]]","L3 Mentor"],
+ progress:[],
+ earlier:["Generative AI with LLMs","Computer Vision Nanodegree","Reinforcement Learning","AI from Edge to Cloud"],
+ edu:["M.Tech, VLSI and Embedded Systems, PESIT Bangalore","B.E., Electronics and Communication, VTU"]
+};
+
+/* ================= render ================= */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tidy = x => x.replace(/\s{2,}/g," ").replace(/\s+([.,;:])/g,"$1").replace(/^[\s.,;:]+$/,"").trim();
+const f = s => DRAFT ? esc(s).replace(/\[\[(.*?)\]\]/g, '<mark class="v">$1</mark>') : tidy(esc(s).replace(/\[\[.*?\]\]/g,""));
+const nz = a => (a||[]).filter(x => f(x));
+const stack = a => nz(a).length ? `<ul class="stack">${nz(a).map(x=>`<li>${f(x)}</li>`).join("")}</ul>` : "";
+const badge = st => st ? `<span class="status ${st}">${STATUS[st]}</span>` : "";
+
+function project(p){
+  const fx=[["Industry",p.ind],["My contribution",p.contrib],["Scale",p.scale]].filter(([k,v])=>v&&f(v));
+  const facts = `<dl class="facts">${fx.map(([k,v])=>`<div><dt>${k}</dt><dd>${f(v)}</dd></div>`).join("")}</dl>`;
+  const h = `<h4>${f(p.t)}${badge(p.st)}</h4>`;
+  if(p.compact) return f(p.sum) ? `<article class="proj compact" id="${slug(p.t)}">${h}<p class="sum">${f(p.sum)}</p>${facts}${stack(p.stack)}</article>` : "";
+  const outs=nz(p.out);
+  const out = outs.length?`<ul class="outcomes">${outs.map(o=>`<li>${f(o)}</li>`).join("")}</ul>`:"";
+  const basis = p.basis && f(p.basis) ? `<p class="basis"><b>How measured.</b> ${f(p.basis)}</p>` : "";
+  const flow = `<ol class="flow">${nz(p.flow).map(x=>`<li>${f(x)}</li>`).join("")}</ol>`;
+  const phs=(p.phases||[]).filter(([a,b])=>f(a)||f(b));
+  const ph = phs.length?`<h5>Timeline</h5><ol class="phases">${phs.map(([a,b])=>`<li>${f(a)?`<b>${f(a)}</b>. `:""}${f(b)}</li>`).join("")}</ol>`:"";
+  const chs=(p.ch||[]).filter(([c,x])=>f(c)&&f(x));
+  const ch = chs.length?`<h5>Challenges and how they were resolved</h5><div class="chs">${chs.map(([c,x,r])=>`<div class="ch${f(r)?"":" two"}"><div class="c"><span class="k">Challenge</span>${f(c)}</div><div><span class="k">What I did</span>${f(x)}</div>${f(r)?`<div class="r"><span class="k">Result</span>${f(r)}</div>`:""}</div>`).join("")}</div>`:"";
+  const learned = p.learned ? `<h5>What became reusable</h5><p>${f(p.learned)}</p>` : "";
+  const prob = f(p.problem) ? `<h5>The problem</h5><p>${f(p.problem)}</p>` : "";
+  return `<article class="proj" id="${slug(p.t)}">${h}<p class="sum">${f(p.sum)}</p>${facts}${out}${basis}
+    <details><summary>Architecture, timeline and challenges</summary><div class="deep">
+      ${prob}
+      <h5>Architecture</h5>${flow}
+      ${ph}
+      ${ch}
+      ${learned}
+    </div></details>${stack(p.stack)}</article>`;
+}
+function slug(t){return "c-"+t.toLowerCase().replace(/\[\[|\]\]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)}
+
+document.getElementById("pillarCards").innerHTML = PILLARS.map(pl=>`
+  <article class="pillar"><h3>${f(pl.t)}</h3><p>${f(pl.d)}</p>
+  <ul>${CASES.filter(c=>c.p===pl.id&&(!c.compact||f(c.sum))).map(c=>`<li><a href="#${slug(c.t)}">${f(c.t)}</a></li>`).join("")}${(pl.extra||[]).map(([t,h])=>`<li><a href="${h}">${f(t)}</a></li>`).join("")}</ul></article>`).join("");
+
+document.getElementById("caseGroups").innerHTML = PILLARS.map(pl=>`
+  <div class="role" id="${pl.id}">
+    <aside class="rail"><span class="sw"></span><h3>${f(pl.t)}</h3><p class="ctx">${f(pl.d)}</p></aside>
+    <div>${CASES.filter(c=>c.p===pl.id).map(project).join("")}</div>
+  </div>`).join("");
+
+document.getElementById("roles").innerHTML = ROLES.map(r=>`
+  <div class="role" id="${r.id}">
+    <aside class="rail"><span class="sw"></span><h3>${f(r.co)}</h3><p class="t">${f(r.title)}</p><p class="ctx">${f(r.ctx)}</p></aside>
+    <div>${r.projects.map(project).join("")}</div>
+  </div>`).join("");
+
+document.getElementById("industryGroups").innerHTML = INDUSTRIES.map(g=>`
+  <div class="ind-group${g.weak?" weak":""}"><h3>${f(g.t)}</h3><p>${f(g.d)}</p><ul class="chips">${nz(g.items).map(i=>`<li>${f(i)}</li>`).join("")}</ul></div>`).join("");
+
+const card = c => `<article class="card"><h4>${f(c.t)}</h4>${c.when&&f(c.when)?`<p class="when">${f(c.when)}</p>`:""}${f(c.p)?`<p>${f(c.p)}</p>`:""}${c.link?`<p><a href="${c.link[1]}">${f(c.link[0])}</a></p>`:""}${stack(c.stack)}</article>`;
+const groups = G => G.map(g=>`<h3 class="subhead">${f(g.g)}</h3><div class="grid tight">${g.items.map(card).join("")}</div>`).join("");
+const rcard = c => `<article class="card rcard"><h4>${f(c.t)}</h4><p class="when">${f(c.when)}${c.st?`. ${f(c.st)}`:""}</p><p><span class="rk">Question</span>${f(c.q)}</p><p><span class="rk">Approach</span>${f(c.a)}</p>${c.link?`<p><a href="${c.link[1]}">${f(c.link[0])}</a></p>`:""}</article>`;
+document.getElementById("researchGroups").innerHTML = RESEARCH.map(g=>`<h3 class="subhead">${f(g.g)}</h3><div class="grid tight">${g.items.map(rcard).join("")}</div>`).join("");
+document.getElementById("approachGrid").innerHTML = APPROACH.map(c=>`<article class="card"><h4>${f(c.t)}</h4><p>${f(c.p)}</p></article>`).join("");
+document.getElementById("questionList").innerHTML = QUESTIONS.map(q=>`<li>${f(q)}</li>`).join("");
+document.getElementById("ipGroups").innerHTML = groups(IP);
+document.getElementById("artGroups").innerHTML = groups(ART);
+document.getElementById("leadGrid").innerHTML = LEAD.map(card).join("");
+document.getElementById("layers").innerHTML = LAYERS.map(([a,b])=>`<div class="layer"><h4>${f(a)}</h4><p>${f(b)}</p></div>`).join("");
+const ul = a => `<ul>${nz(a).map(x=>`<li>${f(x)}</li>`).join("")}</ul>`;
+document.getElementById("credBox").innerHTML = `
+  <div class="card"><h4>Awarded</h4>${ul(CRED.awarded)}${CRED.progress.length?`<p class="when" style="margin-top:12px">In progress</p>${ul(CRED.progress)}`:""}</div>
+  <div class="card"><h4>Education</h4>${ul(CRED.edu)}<p class="when" style="margin-top:12px">Earlier certifications</p>${ul(CRED.earlier)}<p><a href="https://www.linkedin.com/in/shashanka-b-r/details/certifications/">All certifications on LinkedIn</a></p></div>`;
+
+
+/* ================= charts (figures identical to case studies) ================= */
+const IMPROVE = [
+ ["Order-fulfilment cycle time","−88%",88,"Robotic manufacturing and warehouses"],
+ ["Defect escape rate","−86%",86,"Robotic manufacturing and warehouses"],
+ ["Manual monitoring effort","−75%",75,"On-device detection, Zen Idea Labs"],
+ ["PoC-to-production time","−60%",60,"Enterprise GenAI programme"],
+ ["Integration effort per source","−60%",60,"IoT streaming platform"],
+ ["OCT grading time per case","about −60%",60,"3D OCT segmentation"],
+ ["Retrieval accuracy vs BM25","+55%",55,"Agentic RAG reference architecture"],
+ ["Mobile inference latency","−50%",50,"Edge inference, MFine"],
+ ["Mean time to detect","−45%",45,"LLMOps"],
+ ["Analyst productivity","+40%",40,"Visual QA for loan analysis"],
+ ["Training cost","−35%",35,"Fine-tuning programme"],
+ ["Credit decision cycle","35% faster",35,"Document understanding, Yubi"],
+ ["Accuracy, under-represented groups","+18%",18,"Camera-based vitals"],
+ ["Recommendation engagement","+12%",12,"Hybrid recommender, Zen Idea Labs"]
+];
+const BEFORE = [
+ {t:"Document processing time",u:"hours",a:72,b:6,al:"3 days",bl:"6 hours",src:"OCR-free document understanding"},
+ {t:"Camera-vitals active users",u:"users",a:30000,b:150000,al:"30K",bl:"150K",src:"Camera-based vitals, in 3 months"},
+ {t:"GenAI pilots to production",u:"count",a:30,b:15,al:"30+ pilots",bl:"15 in production",src:"Enterprise GenAI programme"}
+];
+const LAT = [
+ {t:"Edge depth and tracking",v:80,l:"under 80 ms",src:"Yubi"},
+ {t:"Multimodal LLM, p99",v:700,l:"under 700 ms",src:"120K+ requests/day"},
+ {t:"Surveillance, average",v:1000,l:"about 1 s",src:"1,000+ streams"},
+ {t:"Surveillance, worst case",v:4000,l:"4 s",src:"1,000+ streams"}
+];
+const NS="http://www.w3.org/2000/svg";
+const E=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
+function hover(g,text){
+  g.setAttribute("tabindex","0");g.setAttribute("aria-label",text);
+  const show=e=>{tip.textContent=text;tip.style.opacity=1;const r=g.getBoundingClientRect();const x=e&&e.clientX?e.clientX:r.left+r.width/2,y=e&&e.clientY?e.clientY:r.top;tip.style.left=Math.min(x+12,innerWidth-270)+"px";tip.style.top=(y-40)+"px"};
+  g.addEventListener("mousemove",show);g.addEventListener("focus",()=>show());
+  g.addEventListener("mouseleave",()=>tip.style.opacity=0);g.addEventListener("blur",()=>tip.style.opacity=0);
+}
+/* 1. improvement bars */
+(function(){
+  const W=1000,L=250,R=90,row=30,H=IMPROVE.length*row+30,x=v=>L+v/100*(W-L-R);
+  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of reported improvements by project"});
+  [0,25,50,75,100].forEach(v=>{svg.appendChild(E("line",{class:"gl",x1:x(v),x2:x(v),y1:0,y2:H-24}));svg.appendChild(E("text",{class:"ax",x:x(v),y:H-6,"text-anchor":"middle"},v+"%"))});
+  IMPROVE.forEach(([m,lab,v,src],i)=>{
+    const y=i*row+4,g=E("g",{});
+    g.appendChild(E("rect",{class:"hit",x:0,y:y-3,width:W,height:row}));
+    g.appendChild(E("text",{class:"lb",x:L-12,y:y+15,"text-anchor":"end"},m));
+    g.appendChild(E("path",{class:"bar",d:`M${L} ${y+4}h${x(v)-L-4}a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-${x(v)-L-4}z`}));
+    g.appendChild(E("text",{class:"val",x:x(v)+8,y:y+16},lab));
+    hover(g,`${m}: ${lab}. ${src}.`);svg.appendChild(g);
+  });
+  document.getElementById("chImprove").appendChild(svg);
+})();
+/* 2. before/after small multiples, each on its own scale */
+(function(){
+  const box=document.getElementById("chBefore");
+  BEFORE.forEach(d=>{
+    const W=460,L=10,R=120,H=74,mx=Math.max(d.a,d.b),x=v=>L+v/mx*(W-L-R);
+    const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${d.t}: ${d.al} to ${d.bl}`});
+    svg.appendChild(E("text",{class:"lb",x:L,y:13},d.t));
+    [[d.a,d.al,"before","Before"],[d.b,d.bl,"","After"]].forEach(([v,l,c,w],i)=>{
+      const y=24+i*24,g=E("g",{}),bw=Math.max(x(v)-L,6);
+      g.appendChild(E("rect",{class:"hit",x:0,y:y-2,width:W,height:22}));
+      g.appendChild(E("path",{class:"bar "+c,d:`M${L} ${y}h${bw-4}a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-${bw-4}z`}));
+      g.appendChild(E("text",{class:c?"lb2":"val",x:L+bw+8,y:y+13},`${w}: ${l}`));
+      hover(g,`${d.t}, ${w.toLowerCase()}: ${l}. ${d.src}.`);svg.appendChild(g);
+    });
+    box.appendChild(svg);
+  });
+})();
+/* 3. latency dot plot, log scale */
+(function(){
+  const W=460,L=10,R=20,H=LAT.length*44+40,lo=Math.log10(10),hi=Math.log10(10000),x=v=>L+(Math.log10(v)-lo)/(hi-lo)*(W-L-R);
+  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Dot plot of production latency figures on a log scale"});
+  [[10,"10 ms"],[100,"100 ms"],[1000,"1 s"],[10000,"10 s"]].forEach(([v,t])=>{svg.appendChild(E("line",{class:"gl",x1:x(v),x2:x(v),y1:0,y2:H-24}));svg.appendChild(E("text",{class:"ax",x:x(v),y:H-6,"text-anchor":v===10?"start":v===10000?"end":"middle"},t))});
+  LAT.forEach((d,i)=>{
+    const y=i*44+28,g=E("g",{});
+    g.appendChild(E("rect",{class:"hit",x:0,y:y-24,width:W,height:40}));
+    g.appendChild(E("text",{class:"lb",x:L,y:y-10},d.t));
+    g.appendChild(E("line",{class:"gl",x1:L,x2:x(d.v),y1:y,y2:y,style:"stroke:#C9D1DB;stroke-width:2"}));
+    g.appendChild(E("circle",{class:"dot",cx:x(d.v),cy:y,r:6}));
+    g.appendChild(E("text",{class:"val",x:x(d.v)+(i===3?-10:10),y:y+4,"text-anchor":i===3?"end":"start"},d.l));
+    hover(g,`${d.t}: ${d.l}. ${d.src}.`);svg.appendChild(g);
+  });
+  document.getElementById("chLatency").appendChild(svg);
+})();
+/* table view */
+document.getElementById("chTable").innerHTML=`<table><thead><tr><th>Metric</th><th>Reported figure</th><th>Project</th></tr></thead><tbody>${
+  IMPROVE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join("")+
+  BEFORE.map(d=>`<tr><td>${esc(d.t)}</td><td>${esc(d.al)} to ${esc(d.bl)}</td><td>${esc(d.src)}</td></tr>`).join("")+
+  LAT.map(d=>`<tr><td>${esc(d.t)}</td><td>${esc(d.l)}</td><td>${esc(d.src)}</td></tr>`).join("")}</tbody></table>`;
+
+if(DRAFT) document.getElementById("draftBanner").hidden = false;
+
+const tog = document.getElementById("toggleAll");
+tog.addEventListener("click",()=>{
+  const ds=[...document.querySelectorAll("main details")];
+  const open=!ds.every(d=>d.open);
+  ds.forEach(d=>d.open=open);
+  tog.textContent = open ? "Collapse all" : "Expand all";
+});
+</script>
+</body>
+</html>
